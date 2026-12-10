@@ -1,0 +1,43 @@
+spin:
+  fields:
+    picture:
+      selector:
+        select:
+          translation_key: picture
+          options:
+              - santa
+              - tree
+              - candy_cane
+              - snowman
+              - reindeer
+              - present
+              - snowflake
+              - gingerbread_man
+              - star
+              - wreath
+              - bell
+              - stocking
+              - ornament
+              - train
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: christmas_slot_machine
+"off":
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: christmas_slot_machine
+stop_audio:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: christmas_slot_machine
+install_idle_screen:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: christmas_slot_machine

@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "button": {
+      "spin": {
+        "default": "mdi:slot-machine"
+      },
+      "off": {
+        "default": "mdi:power"
+      },
+      "install_idle_screen": {
+        "default": "mdi:monitor-arrow-down"
+      },
+      "stop_audio": {
+        "default": "mdi:stop-circle"
+      }
+    },
+    "sensor": {
+      "last_picture": {
+        "default": "mdi:pine-tree"
+      }
+    },
+    "switch": {
+      "disable_audio": {
+        "default": "mdi:volume-high",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      }
+    }
+  },
+  "services": {
+    "spin": {
+      "service": "mdi:slot-machine"
+    },
+    "off": {
+      "service": "mdi:power"
+    },
+    "install_idle_screen": {
+      "service": "mdi:monitor-arrow-down"
+    },
+    "stop_audio": {
+      "service": "mdi:stop-circle"
+    }
+  }
+}

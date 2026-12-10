@@ -1,0 +1,132 @@
+"""Christmas Slot Machine: a slot-machine reel of Christmas pictures on a 16x16 WLED matrix."""
+
+from __future__ import annotations
+
+import logging
+
+import voluptuous as vol
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
+from homeassistant.core import Event, EventStateChangedData, HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.typing import ConfigType
+
+from .const import (
+    CONF_BUTTON_ENTITY,
+    CONF_DISABLE_AUDIO,
+    CONF_DOUBLE_PRESS_PICTURE,
+    DEFAULTS,
+    DOMAIN,
+    PRESS_DOUBLE,
+    PRESS_LONG,
+    PRESS_SINGLE,
+)
+from .machine import SlotMachine
+from .pictures import PICTURES
+
+_LOGGER = logging.getLogger(__name__)
+
+PLATFORMS = [Platform.BUTTON, Platform.SENSOR, Platform.SWITCH]
+
+type SlotMachineConfigEntry = ConfigEntry[SlotMachine]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+ATTR_PICTURE = "picture"
+ATTR_ENTRY = "config_entry_id"
+SPIN_SCHEMA = vol.Schema(
+    {vol.Optional(ATTR_PICTURE): vol.In(list(PICTURES)), vol.Optional(ATTR_ENTRY): cv.string}
+)
+OFF_SCHEMA = vol.Schema({vol.Optional(ATTR_ENTRY): cv.string})
+
+
+def _machines(hass: HomeAssistant, call: ServiceCall) -> list[SlotMachine]:
+    entries = [
+        e for e in hass.config_entries.async_loaded_entries(DOMAIN)
+        if ATTR_ENTRY not in call.data or e.entry_id == call.data[ATTR_ENTRY]
+    ]
+    if not entries:
+        raise ServiceValidationError("No Christmas Slot Machine is set up (or the config_entry_id is wrong)")
+    return [e.runtime_data for e in entries]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the actions (spin, off, install_idle_screen)."""
+
+    async def spin(call: ServiceCall) -> ServiceResponse:
+        results = {}
+        for machine in _machines(hass, call):
+            results[machine.entry.entry_id] = await machine.async_spin(call.data.get(ATTR_PICTURE))
+        return {"pictures": results}
+
+    async def off(call: ServiceCall) -> None:
+        for machine in _machines(hass, call):
+            await machine.async_off()
+
+    async def stop_audio(call: ServiceCall) -> None:
+        for machine in _machines(hass, call):
+            await machine.async_stop_audio()
+
+    async def install_idle(call: ServiceCall) -> None:
+        for machine in _machines(hass, call):
+            await machine.async_install_idle_screen()
+
+    hass.services.async_register(DOMAIN, "spin", spin, SPIN_SCHEMA, supports_response=SupportsResponse.OPTIONAL)
+    hass.services.async_register(DOMAIN, "off", off, OFF_SCHEMA)
+    hass.services.async_register(DOMAIN, "stop_audio", stop_audio, OFF_SCHEMA)
+    hass.services.async_register(DOMAIN, "install_idle_screen", install_idle, OFF_SCHEMA)
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: SlotMachineConfigEntry) -> bool:
+    machine = SlotMachine(hass, entry)
+    machine.options_snapshot = dict(entry.options)
+    entry.runtime_data = machine
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    button = entry.options.get(CONF_BUTTON_ENTITY)
+    if button:
+
+        @callback
+        def _pressed(event: Event[EventStateChangedData]) -> None:
+            old, new = event.data["old_state"], event.data["new_state"]
+            if old is None or new is None or new.state in ("unavailable", "unknown"):
+                return
+            press = new.attributes.get("event_type")
+            if press in PRESS_SINGLE:
+                hass.async_create_task(machine.async_spin())
+            elif press in PRESS_DOUBLE:
+                land = entry.options.get(CONF_DOUBLE_PRESS_PICTURE, DEFAULTS[CONF_DOUBLE_PRESS_PICTURE])
+                hass.async_create_task(machine.async_spin(land if land in PICTURES else None))
+            elif press in PRESS_LONG:
+                hass.async_create_task(machine.async_off())
+
+        entry.async_on_unload(async_track_state_change_event(hass, [button], _pressed))
+
+    entry.async_on_unload(entry.add_update_listener(_reload))
+    return True
+
+
+def _without_audio(options: dict) -> dict:
+    return {k: v for k, v in options.items() if k != CONF_DISABLE_AUDIO}
+
+
+async def _reload(hass: HomeAssistant, entry: SlotMachineConfigEntry) -> None:
+    machine = entry.runtime_data
+    if _without_audio(machine.options_snapshot) == _without_audio(dict(entry.options)):
+        # Only "Disable audio" changed (e.g. the switch): it's read live, so no reload,
+        # which would cut off a spin that's in progress.
+        machine.options_snapshot = dict(entry.options)
+        machine._update()
+        return
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: SlotMachineConfigEntry) -> bool:
+    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unloaded:
+        await entry.runtime_data.async_shutdown()
+    return unloaded

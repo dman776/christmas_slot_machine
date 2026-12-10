@@ -1,0 +1,204 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Christmas Slot Machine",
+        "description": "Enter the address of a WLED device with a 16x16 matrix. You pick the button, Alexa device, songs and everything else afterwards under Configure.",
+        "data": {
+          "host": "WLED address"
+        },
+        "data_description": {
+          "host": "IP address or host name, for example 192.168.1.50"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach WLED at that address.",
+      "not_16x16": "That WLED isn't set up as a 16x16 matrix (check LED Preferences > 2D Configuration)."
+    },
+    "abort": {
+      "already_configured": "This WLED already has a slot machine."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Christmas Slot Machine",
+        "description": "Each change is saved as soon as you submit it. Choose Done when you're finished.",
+        "menu_options": {
+          "settings": "Settings (button, Alexa, timing, brightness)",
+          "pick_picture": "Picture reactions (songs, sounds, ...)",
+          "done": "Done"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "alexa_device": "Alexa device",
+          "disable_audio": "Disable audio",
+          "button_entity": "Button",
+          "double_press_picture": "Double press always lands on",
+          "stop_on_spin": "Stop the Alexa device at the start of every spin",
+          "brightness": "Picture brightness",
+          "roll_seconds": "Spin length",
+          "hold_seconds": "Show the result for",
+          "idle_preset": "Idle screen WLED preset"
+        },
+        "data_description": {
+          "alexa_device": "Echo used for songs, sounds and speech.",
+          "button_entity": "Event entity of the button. Single press spins, double press lands on the picture below, long press turns the panel off.",
+          "stop_on_spin": "Stops whatever is playing on that Echo, not only the slot machine's songs.",
+          "roll_seconds": "Songs start when the spin starts, so a longer spin hides Alexa's start-up delay.",
+          "idle_preset": "Shown between spins. Press the 'Install idle screen' button to save the PUSH ME screen here.",
+          "disable_audio": "Silent mode: no songs, sounds, speech or 'stop' commands go to the Alexa device. Lights, toggles and scripts still run."
+        }
+      },
+      "pick_picture": {
+        "title": "Picture reactions",
+        "description": "Choose a picture to change what happens when the wheel lands on it.",
+        "data": {
+          "picture": "Picture"
+        }
+      },
+      "reaction": {
+        "title": "{picture}",
+        "description": "What happens when the wheel lands on the {picture}. Only the fields for the chosen type are used.",
+        "data": {
+          "type": "Reaction",
+          "value": "Song or text",
+          "duration": "Stop the song after",
+          "sound": "Sound",
+          "entity": "Entity"
+        },
+        "data_description": {
+          "value": "Song: what to ask Alexa to play, e.g. 'Blue Christmas by Elvis Presley'. Speak: what Alexa says.",
+          "duration": "Songs only. About the song's length, so Alexa doesn't carry on into other music. 0 = never stop.",
+          "sound": "Sound effect only.",
+          "entity": "Toggle: light/switch to toggle. Run: script, scene or automation."
+        }
+      }
+    },
+    "error": {
+      "required": "Required for this reaction type."
+    }
+  },
+  "selector": {
+    "reaction_type": {
+      "options": {
+        "none": "Nothing",
+        "song": "Play a song (starts as the wheel spins)",
+        "sound": "Play an Alexa sound effect",
+        "speak": "Alexa says something",
+        "toggle": "Toggle an entity",
+        "script": "Run a script, scene or automation"
+      }
+    },
+    "picture": {
+      "options": {
+        "santa": "Santa",
+        "tree": "Tree",
+        "candy_cane": "Candy Cane",
+        "snowman": "Snowman",
+        "reindeer": "Reindeer",
+        "present": "Present",
+        "snowflake": "Snowflake",
+        "gingerbread_man": "Gingerbread Man",
+        "star": "Star",
+        "wreath": "Wreath",
+        "bell": "Bell",
+        "stocking": "Stocking",
+        "ornament": "Ornament",
+        "train": "Train"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "spin": {
+        "name": "Spin"
+      },
+      "off": {
+        "name": "Panel off"
+      },
+      "install_idle_screen": {
+        "name": "Install idle screen"
+      },
+      "stop_audio": {
+        "name": "Stop audio"
+      }
+    },
+    "sensor": {
+      "last_picture": {
+        "name": "Last picture",
+        "state": {
+          "santa": "Santa",
+          "tree": "Tree",
+          "candy_cane": "Candy Cane",
+          "snowman": "Snowman",
+          "reindeer": "Reindeer",
+          "present": "Present",
+          "snowflake": "Snowflake",
+          "gingerbread_man": "Gingerbread Man",
+          "star": "Star",
+          "wreath": "Wreath",
+          "bell": "Bell",
+          "stocking": "Stocking",
+          "ornament": "Ornament",
+          "train": "Train",
+          "spinning": "Spinning"
+        }
+      }
+    },
+    "switch": {
+      "disable_audio": {
+        "name": "Disable audio"
+      }
+    }
+  },
+  "services": {
+    "spin": {
+      "name": "Spin",
+      "description": "Spin the wheel. Returns the picture it will land on.",
+      "fields": {
+        "picture": {
+          "name": "Land on",
+          "description": "Always land on this picture. Leave empty for random."
+        },
+        "config_entry_id": {
+          "name": "Slot machine",
+          "description": "Only this slot machine (default: all)."
+        }
+      }
+    },
+    "off": {
+      "name": "Panel off",
+      "description": "Stop any spin and turn the panel off.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Slot machine",
+          "description": "Only this slot machine (default: all)."
+        }
+      }
+    },
+    "install_idle_screen": {
+      "name": "Install idle screen",
+      "description": "Save the PUSH ME screen as the idle WLED preset and make it the boot preset.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Slot machine",
+          "description": "Only this slot machine (default: all)."
+        }
+      }
+    },
+    "stop_audio": {
+      "name": "Stop audio",
+      "description": "Stop whatever the Alexa device is playing. Works even when audio is disabled.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Slot machine",
+          "description": "Only this slot machine (default: all)."
+        }
+      }
+    }
+  }
+}

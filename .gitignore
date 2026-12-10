@@ -1,0 +1,6 @@
+__pycache__/
+*.py[oc]
+.DS_Store
+.venv/
+# Earlier script + automation version: home-specific (IPs, device IDs), kept locally only
+legacy/
