@@ -20,10 +20,10 @@
       }
     },
     "switch": {
-      "disable_audio": {
-        "default": "mdi:volume-high",
+      "audio": {
+        "default": "mdi:volume-off",
         "state": {
-          "on": "mdi:volume-off"
+          "on": "mdi:volume-high"
         }
       }
     }

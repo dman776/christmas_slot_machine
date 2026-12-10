@@ -1,4 +1,4 @@
-"""Switch: Disable audio (the same setting as Configure > Settings > Disable audio)."""
+"""Switch: Audio (the same setting as Configure > Settings > Audio)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import SlotMachineConfigEntry
-from .const import CONF_DISABLE_AUDIO, SIGNAL_UPDATE
+from .const import CONF_AUDIO, SIGNAL_UPDATE
 from .entity import SlotMachineEntity
 from .machine import SlotMachine
 
@@ -18,20 +18,20 @@ from .machine import SlotMachine
 async def async_setup_entry(
     hass: HomeAssistant, entry: SlotMachineConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    async_add_entities([DisableAudioSwitch(entry.runtime_data)])
+    async_add_entities([AudioSwitch(entry.runtime_data)])
 
 
-class DisableAudioSwitch(SlotMachineEntity, SwitchEntity):
-    """On = silent: nothing is sent to the Alexa device."""
+class AudioSwitch(SlotMachineEntity, SwitchEntity):
+    """Off = silent: nothing is sent to the Alexa device."""
 
-    _attr_translation_key = "disable_audio"
+    _attr_translation_key = "audio"
 
     def __init__(self, machine: SlotMachine) -> None:
-        super().__init__(machine, CONF_DISABLE_AUDIO)
+        super().__init__(machine, CONF_AUDIO)
 
     @property
     def is_on(self) -> bool:
-        return bool(self.machine.opt(CONF_DISABLE_AUDIO))
+        return bool(self.machine.opt(CONF_AUDIO))
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         self._set(True)
@@ -42,7 +42,7 @@ class DisableAudioSwitch(SlotMachineEntity, SwitchEntity):
     def _set(self, value: bool) -> None:
         entry = self.machine.entry
         # Stored in the entry's options, so the switch and the Configure screen stay in sync.
-        self.hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_DISABLE_AUDIO: value})
+        self.hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_AUDIO: value})
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()

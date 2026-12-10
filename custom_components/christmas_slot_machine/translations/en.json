@@ -35,7 +35,7 @@
         "title": "Settings",
         "data": {
           "alexa_device": "Alexa device",
-          "disable_audio": "Disable audio",
+          "audio": "Audio",
           "button_entity": "Button",
           "double_press_picture": "Double press always lands on",
           "stop_on_spin": "Stop the Alexa device at the start of every spin",
@@ -50,7 +50,7 @@
           "stop_on_spin": "Stops whatever is playing on that Echo, not only the slot machine's songs.",
           "roll_seconds": "Songs start when the spin starts, so a longer spin hides Alexa's start-up delay.",
           "idle_preset": "Shown between spins. Press the 'Install idle screen' button to save the PUSH ME screen here.",
-          "disable_audio": "Silent mode: no songs, sounds, speech or 'stop' commands go to the Alexa device. Lights, toggles and scripts still run."
+          "audio": "Send songs, sounds, speech and 'stop' commands to the Alexa device. Turn off for silent mode: lights, toggles and scripts still run."
         }
       },
       "pick_picture": {
@@ -150,8 +150,8 @@
       }
     },
     "switch": {
-      "disable_audio": {
-        "name": "Disable audio"
+      "audio": {
+        "name": "Audio"
       }
     }
   },
@@ -192,7 +192,7 @@
     },
     "stop_audio": {
       "name": "Stop audio",
-      "description": "Stop whatever the Alexa device is playing. Works even when audio is disabled.",
+      "description": "Stop whatever the Alexa device is playing. Works even when Audio is off.",
       "fields": {
         "config_entry_id": {
           "name": "Slot machine",

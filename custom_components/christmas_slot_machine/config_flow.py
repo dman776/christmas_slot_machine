@@ -24,7 +24,7 @@ from .const import (
     CONF_IDLE_PRESET,
     CONF_ROLL_SECONDS,
     CONF_STOP_ON_SPIN,
-    CONF_DISABLE_AUDIO,
+    CONF_AUDIO,
     CONF_TYPE,
     CONF_VALUE,
     DEFAULT_REACTIONS,
@@ -60,6 +60,7 @@ class SlotMachineConfigFlow(ConfigFlow, domain=DOMAIN):
     """Add a slot machine: just the WLED address. Everything else is in Configure."""
 
     VERSION = 1
+    MINOR_VERSION = 2
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
@@ -132,7 +133,7 @@ class SlotMachineOptionsFlow(OptionsFlow):
             {
                 vol.Optional(CONF_ALEXA_DEVICE, description={"suggested_value": o.get(CONF_ALEXA_DEVICE)}):
                     sel.DeviceSelector(sel.DeviceSelectorConfig(integration="alexa_devices")),
-                vol.Required(CONF_DISABLE_AUDIO, default=o[CONF_DISABLE_AUDIO]): sel.BooleanSelector(),
+                vol.Required(CONF_AUDIO, default=o[CONF_AUDIO]): sel.BooleanSelector(),
                 vol.Optional(CONF_BUTTON_ENTITY, description={"suggested_value": o.get(CONF_BUTTON_ENTITY)}):
                     sel.EntitySelector(sel.EntitySelectorConfig(domain="event")),
                 vol.Required(CONF_DOUBLE_PRESS_PICTURE, default=o[CONF_DOUBLE_PRESS_PICTURE]):

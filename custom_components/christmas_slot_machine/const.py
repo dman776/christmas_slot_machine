@@ -14,7 +14,8 @@ CONF_HOLD_SECONDS = "hold_seconds"
 CONF_IDLE_PRESET = "idle_preset"
 CONF_ALEXA_DEVICE = "alexa_device"
 CONF_STOP_ON_SPIN = "stop_on_spin"
-CONF_DISABLE_AUDIO = "disable_audio"
+CONF_AUDIO = "audio"
+CONF_DISABLE_AUDIO_OLD = "disable_audio"  # old inverted option (entry minor version 1), migrated to CONF_AUDIO
 CONF_BUTTON_ENTITY = "button_entity"
 CONF_DOUBLE_PRESS_PICTURE = "double_press_picture"
 
@@ -39,7 +40,7 @@ DEFAULTS = {
     CONF_HOLD_SECONDS: 30,
     CONF_IDLE_PRESET: 1,
     CONF_STOP_ON_SPIN: True,
-    CONF_DISABLE_AUDIO: False,
+    CONF_AUDIO: True,
     CONF_DOUBLE_PRESS_PICTURE: "tree",
 }
 

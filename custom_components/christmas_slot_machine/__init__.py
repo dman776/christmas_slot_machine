@@ -10,13 +10,14 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
 from homeassistant.exceptions import ServiceValidationError
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, entity_registry as er
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.typing import ConfigType
 
 from .const import (
     CONF_BUTTON_ENTITY,
-    CONF_DISABLE_AUDIO,
+    CONF_AUDIO,
+    CONF_DISABLE_AUDIO_OLD,
     CONF_DOUBLE_PRESS_PICTURE,
     DEFAULTS,
     DOMAIN,
@@ -111,18 +112,38 @@ async def async_setup_entry(hass: HomeAssistant, entry: SlotMachineConfigEntry) 
 
 
 def _without_audio(options: dict) -> dict:
-    return {k: v for k, v in options.items() if k != CONF_DISABLE_AUDIO}
+    return {k: v for k, v in options.items() if k != CONF_AUDIO}
 
 
 async def _reload(hass: HomeAssistant, entry: SlotMachineConfigEntry) -> None:
     machine = entry.runtime_data
     if _without_audio(machine.options_snapshot) == _without_audio(dict(entry.options)):
-        # Only "Disable audio" changed (e.g. the switch): it's read live, so no reload,
+        # Only "Audio" changed (e.g. the switch): it's read live, so no reload,
         # which would cut off a spin that's in progress.
         machine.options_snapshot = dict(entry.options)
         machine._update()
         return
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Entry 1.1 -> 1.2: "Disable audio" (on = silent) became "Audio" (on = sound)."""
+    if entry.version > 1:
+        return False
+    if entry.minor_version < 2:
+        options = dict(entry.options)
+        if CONF_DISABLE_AUDIO_OLD in options:
+            options[CONF_AUDIO] = not options.pop(CONF_DISABLE_AUDIO_OLD)
+        ent_reg = er.async_get(hass)
+        old_uid = f"{entry.entry_id}_{CONF_DISABLE_AUDIO_OLD}"
+        if entity_id := ent_reg.async_get_entity_id(Platform.SWITCH, DOMAIN, old_uid):
+            updates: dict = {"new_unique_id": f"{entry.entry_id}_{CONF_AUDIO}"}
+            new_entity_id = entity_id.removesuffix("_disable_audio") + "_audio"
+            if entity_id.endswith("_disable_audio") and not ent_reg.async_get(new_entity_id):
+                updates["new_entity_id"] = new_entity_id
+            ent_reg.async_update_entity(entity_id, **updates)
+        hass.config_entries.async_update_entry(entry, options=options, minor_version=2)
+    return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SlotMachineConfigEntry) -> bool:

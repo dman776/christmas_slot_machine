@@ -28,7 +28,7 @@ from .const import (
     CONF_IDLE_PRESET,
     CONF_ROLL_SECONDS,
     CONF_STOP_ON_SPIN,
-    CONF_DISABLE_AUDIO,
+    CONF_AUDIO,
     CONF_TYPE,
     CONF_VALUE,
     DDP_PORT,
@@ -236,7 +236,7 @@ class SlotMachine:
         try:
             if kind == R_SOUND:
                 await self._alexa("send_sound", sound=reaction.get(CONF_VALUE))
-            elif kind == R_SPEAK and not self.opt(CONF_DISABLE_AUDIO):
+            elif kind == R_SPEAK and self.opt(CONF_AUDIO):
                 notify = self._alexa_speak_entity()
                 if notify:
                     await self.hass.services.async_call(
@@ -258,7 +258,7 @@ class SlotMachine:
 
     async def _alexa(self, service: str, force: bool = False, **data: Any) -> bool:
         device = self.opt(CONF_ALEXA_DEVICE)
-        if not device or (self.opt(CONF_DISABLE_AUDIO) and not force):
+        if not device or (not self.opt(CONF_AUDIO) and not force):
             return False
         try:
             await self.hass.services.async_call(

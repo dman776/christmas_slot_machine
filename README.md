@@ -45,7 +45,7 @@ Press names come from the button's event entity: `single_press`, `multi_press` a
 | Toggle an entity | For example a light or a switch, when the wheel lands |
 | Run a script, scene or automation | When the wheel lands |
 
-**Disable audio** (Settings) is a silent mode: nothing is sent to the Alexa device (no songs, sounds, speech or "stop"). The panel, toggles and scripts still work.
+**Audio** (Settings) turned off is a silent mode: nothing is sent to the Alexa device (no songs, sounds, speech or "stop"). The panel, toggles and scripts still work.
 
 **Stop the Alexa device at the start of every spin** (on by default) stops whatever the Echo
 is playing, so a new spin always cuts off the previous song.
@@ -56,10 +56,10 @@ is playing, so a new spin always cuts off the previous song.
 |---|---|
 | `button.christmas_slot_machine_spin` | Spin |
 | `button.christmas_slot_machine_panel_off` | Stop and turn the panel off |
-| `button.christmas_slot_machine_stop_audio` | Stop whatever the Alexa device is playing (works even with audio disabled) |
+| `button.christmas_slot_machine_stop_audio` | Stop whatever the Alexa device is playing (works even with Audio off) |
 | `button.christmas_slot_machine_install_idle_screen` | Save the PUSH ME preset (config entity) |
 | `sensor.christmas_slot_machine_last_picture` | Last picture landed on, or `spinning` |
-| `switch.christmas_slot_machine_disable_audio` | On = silent mode (same as the Disable audio setting); changing it never interrupts a spin |
+| `switch.christmas_slot_machine_audio` | Off = silent mode (same as the Audio setting); changing it never interrupts a spin |
 
 Actions:
 - `christmas_slot_machine.spin`: optional `picture` to always land on it. Returns the
