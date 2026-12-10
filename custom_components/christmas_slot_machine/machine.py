@@ -51,9 +51,26 @@ _LOGGER = logging.getLogger(__name__)
 
 SIZE = 16
 ROW = SIZE * 3  # bytes per pixel row
-OVERSHOOT = 0.6  # easeOutBack: a ~3 row bounce at the end of the roll
+OVERSHOOT_ROWS = (0, 1, 2, 3)  # each spin bounces a random number of rows past the winner
 REEL_PICS = 14  # pictures that fly past before the winner
 HOLD_REFRESH = 0.5  # WLED leaves realtime mode ~2.5 s after the last DDP packet
+
+
+def _ease_back_for(rows: int, distance: int) -> float:
+    """The easeOutBack constant whose bounce peaks `rows` rows past the end of a `distance`-row roll.
+
+    easeOutBack overshoots by a fraction 4s^3 / (27 (s+1)^2) of the distance, which rises
+    with s, so bisect for it. rows=0 gives s=0: a plain ease-out with no bounce.
+    """
+    target = rows / distance
+    lo, hi = 0.0, 10.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if 4 * mid**3 / (27 * (mid + 1) ** 2) < target:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
 
 
 class SlotMachine:
@@ -179,10 +196,11 @@ class SlotMachine:
         seq += [win, random.choice([k for k in self.keys if k != win])]  # last one peeks in on the bounce
         strip = b"".join(self.frame(k) for k in reversed(seq))
         start_off, end_off = SIZE * (len(seq) - 1), SIZE
+        back = _ease_back_for(random.choice(OVERSHOOT_ROWS), start_off - end_off)
 
         def ease(t: float) -> float:
             t -= 1
-            return 1 + (OVERSHOOT + 1) * t**3 + OVERSHOOT * t**2
+            return 1 + (back + 1) * t**3 + back * t**2
 
         self._send(strip[start_off * ROW : (start_off + SIZE) * ROW])  # enter realtime first...
         await self._post({"on": True, "tt": 0})  # ...then switch on (it may have been turned off)
