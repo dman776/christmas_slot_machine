@@ -59,7 +59,7 @@ DEFAULT_REACTIONS: dict[str, dict] = {
     "stocking": {CONF_TYPE: R_SONG, CONF_VALUE: "Hang Up Your Stockin' by Tasha Layton"},
     "ornament": {CONF_TYPE: R_SONG, CONF_VALUE: "Blue Christmas by Elvis Presley"},
     "train": {CONF_TYPE: R_SONG, CONF_VALUE: "Christmas Train by Carey Bell"},
-    "mistletoe": {CONF_TYPE: R_SONG, CONF_VALUE: "I Saw Mommy Kissing Santa Claus by Perry Como"},
+    "lips": {CONF_TYPE: R_SONG, CONF_VALUE: "I Saw Mommy Kissing Santa Claus by Perry Como"},
 }
 
 # Sound effects the Alexa Devices integration can play (alexa_devices.send_sound).
