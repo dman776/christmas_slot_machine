@@ -66,13 +66,11 @@
         "data": {
           "type": "Reaction",
           "value": "Song or text",
-          "duration": "Stop the song after",
           "sound": "Sound",
           "entity": "Entity"
         },
         "data_description": {
           "value": "Song: what to ask Alexa to play, e.g. 'Blue Christmas by Elvis Presley'. Speak: what Alexa says.",
-          "duration": "Songs only. About the song's length, so Alexa doesn't carry on into other music. 0 = never stop.",
           "sound": "Sound effect only.",
           "entity": "Toggle: light/switch to toggle. Run: script, scene or automation."
         }

@@ -17,7 +17,6 @@ from .const import (
     CONF_BRIGHTNESS,
     CONF_BUTTON_ENTITY,
     CONF_DOUBLE_PRESS_PICTURE,
-    CONF_DURATION,
     CONF_ENTITY,
     CONF_HOLD_SECONDS,
     CONF_HOST,
@@ -177,8 +176,6 @@ class SlotMachineOptionsFlow(OptionsFlow):
                 reaction[CONF_VALUE] = (user_input.get(CONF_VALUE) or "").strip()
                 if not reaction[CONF_VALUE]:
                     errors[CONF_VALUE] = "required"
-            if kind == R_SONG:
-                reaction[CONF_DURATION] = int(user_input.get(CONF_DURATION) or 0)
             if kind == R_SOUND:
                 reaction[CONF_VALUE] = user_input.get("sound") or ALEXA_SOUNDS[0]
             if kind in (R_TOGGLE, R_SCRIPT):
@@ -197,8 +194,6 @@ class SlotMachineOptionsFlow(OptionsFlow):
                 vol.Required(CONF_TYPE, default=current.get(CONF_TYPE, R_NONE)):
                     sel.SelectSelector(sel.SelectSelectorConfig(options=REACTION_TYPES, translation_key="reaction_type", mode=sel.SelectSelectorMode.LIST)),
                 vol.Optional(CONF_VALUE, description={"suggested_value": text}): sel.TextSelector(),
-                vol.Optional(CONF_DURATION, default=current.get(CONF_DURATION, 180)):
-                    sel.NumberSelector(sel.NumberSelectorConfig(min=0, max=1800, step=5, unit_of_measurement="s", mode=sel.NumberSelectorMode.BOX)),
                 vol.Optional("sound", description={"suggested_value": sound}):
                     sel.SelectSelector(sel.SelectSelectorConfig(options=ALEXA_SOUNDS, mode=sel.SelectSelectorMode.DROPDOWN)),
                 vol.Optional(CONF_ENTITY, description={"suggested_value": current.get(CONF_ENTITY)}):

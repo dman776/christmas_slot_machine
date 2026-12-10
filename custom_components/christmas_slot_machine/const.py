@@ -23,11 +23,10 @@ CONF_DOUBLE_PRESS_PICTURE = "double_press_picture"
 REACTION_PREFIX = "reaction_"
 CONF_TYPE = "type"
 CONF_VALUE = "value"
-CONF_DURATION = "duration"
 CONF_ENTITY = "entity"
 
 R_NONE = "none"
-R_SONG = "song"  # ask Alexa to play something, stop it after `duration` seconds
+R_SONG = "song"  # ask Alexa to play something; it plays to the end
 R_SOUND = "sound"  # Alexa built-in sound effect
 R_SPEAK = "speak"  # Alexa says some text
 R_TOGGLE = "toggle"  # toggle an entity (light, switch, ...)
@@ -46,20 +45,20 @@ DEFAULTS = {
 
 # Starting reactions (the songs picked when this was built as a script).
 DEFAULT_REACTIONS: dict[str, dict] = {
-    "santa": {CONF_TYPE: R_SONG, CONF_VALUE: "Santa Claus Is Coming to Town", CONF_DURATION: 180},
+    "santa": {CONF_TYPE: R_SONG, CONF_VALUE: "Santa Claus Is Coming to Town"},
     "tree": {CONF_TYPE: R_NONE},
-    "candy_cane": {CONF_TYPE: R_SONG, CONF_VALUE: "Candy Cane Lane by Sia", CONF_DURATION: 225},
-    "snowman": {CONF_TYPE: R_SONG, CONF_VALUE: "Frosty the Snowman", CONF_DURATION: 180},
-    "reindeer": {CONF_TYPE: R_SONG, CONF_VALUE: "Rudolph the Red-Nosed Reindeer", CONF_DURATION: 195},
-    "present": {CONF_TYPE: R_SONG, CONF_VALUE: "Diddy Squat by Tasha Layton", CONF_DURATION: 210},
-    "snowflake": {CONF_TYPE: R_SONG, CONF_VALUE: "Let It Snow! Let It Snow! Let It Snow!", CONF_DURATION: 165},
-    "gingerbread_man": {CONF_TYPE: R_SONG, CONF_VALUE: "Christmas Cookies by George Strait", CONF_DURATION: 180},
-    "star": {CONF_TYPE: R_SONG, CONF_VALUE: "O Holy Night", CONF_DURATION: 270},
-    "wreath": {CONF_TYPE: R_SONG, CONF_VALUE: "Deck the Halls", CONF_DURATION: 180},
+    "candy_cane": {CONF_TYPE: R_SONG, CONF_VALUE: "Candy Cane Lane by Sia"},
+    "snowman": {CONF_TYPE: R_SONG, CONF_VALUE: "Frosty the Snowman"},
+    "reindeer": {CONF_TYPE: R_SONG, CONF_VALUE: "Rudolph the Red-Nosed Reindeer"},
+    "present": {CONF_TYPE: R_SONG, CONF_VALUE: "Diddy Squat by Tasha Layton"},
+    "snowflake": {CONF_TYPE: R_SONG, CONF_VALUE: "Let It Snow! Let It Snow! Let It Snow!"},
+    "gingerbread_man": {CONF_TYPE: R_SONG, CONF_VALUE: "Christmas Cookies by George Strait"},
+    "star": {CONF_TYPE: R_SONG, CONF_VALUE: "O Holy Night"},
+    "wreath": {CONF_TYPE: R_SONG, CONF_VALUE: "Deck the Halls"},
     "bell": {CONF_TYPE: R_SOUND, CONF_VALUE: "amzn_sfx_church_bell_1x_02"},
-    "stocking": {CONF_TYPE: R_SONG, CONF_VALUE: "Hang Up Your Stockin' by Tasha Layton", CONF_DURATION: 210},
-    "ornament": {CONF_TYPE: R_SONG, CONF_VALUE: "Blue Christmas by Elvis Presley", CONF_DURATION: 150},
-    "train": {CONF_TYPE: R_SONG, CONF_VALUE: "Christmas Train by Carey Bell", CONF_DURATION: 210},
+    "stocking": {CONF_TYPE: R_SONG, CONF_VALUE: "Hang Up Your Stockin' by Tasha Layton"},
+    "ornament": {CONF_TYPE: R_SONG, CONF_VALUE: "Blue Christmas by Elvis Presley"},
+    "train": {CONF_TYPE: R_SONG, CONF_VALUE: "Christmas Train by Carey Bell"},
 }
 
 # Sound effects the Alexa Devices integration can play (alexa_devices.send_sound).

@@ -39,7 +39,7 @@ Press names come from the button's event entity: `single_press`, `multi_press` a
 
 | Type | What it does |
 |---|---|
-| Play a song | Sends Alexa "play …" as soon as the spin starts, to hide Alexa's start-up delay. The Echo is told "stop" after the set time, so it doesn't carry on into other music. |
+| Play a song | Sends Alexa "play …" as soon as the spin starts, to hide Alexa's start-up delay. The song plays to the end. |
 | Alexa sound effect | One of the built-in sounds, played when the wheel lands |
 | Alexa says something | Sent through the device's Speak entity when the wheel lands |
 | Toggle an entity | For example a light or a switch, when the wheel lands |

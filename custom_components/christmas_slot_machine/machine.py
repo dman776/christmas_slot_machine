@@ -21,7 +21,6 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from .const import (
     CONF_ALEXA_DEVICE,
     CONF_BRIGHTNESS,
-    CONF_DURATION,
     CONF_ENTITY,
     CONF_HOLD_SECONDS,
     CONF_HOST,
@@ -86,7 +85,6 @@ class SlotMachine:
         self.spinning = False
         self.options_snapshot: dict = {}
         self._run_task: asyncio.Task | None = None
-        self._song_task: asyncio.Task | None = None
         self._sock: socket.socket | None = None
         self._addr: tuple | None = None
         self._seq = 0
@@ -112,9 +110,7 @@ class SlotMachine:
             raise ValueError(f"Unknown picture {land!r}; choose from {', '.join(PICTURES)}")
         await self._cancel_run()
         if self.opt(CONF_STOP_ON_SPIN):
-            await self._stop_song(send_stop=True)
-        else:
-            await self._stop_song(send_stop=self._song_task is not None)
+            await self._alexa("send_text_command", text_command="stop")
 
         prev = self.last
         win = land or random.choice([k for k in self.keys if k != prev])
@@ -132,16 +128,13 @@ class SlotMachine:
     async def async_off(self) -> None:
         """Stop any spin, stop the Alexa device (whatever it is playing) and turn the panel off."""
         await self._cancel_run()
-        await self._stop_song(send_stop=True)
+        await self._alexa("send_text_command", text_command="stop")
         await self._post({"live": False, "on": False, "tt": 0})
         self.spinning = False
         self._update()
 
     async def async_stop_audio(self) -> None:
-        """Stop whatever the Alexa device is playing (and the slot machine's song timer)."""
-        task, self._song_task = self._song_task, None
-        if task and not task.done():
-            task.cancel()
+        """Stop whatever the Alexa device is playing."""
         await self._alexa("send_text_command", force=True, text_command="stop")
 
     async def async_install_idle_screen(self) -> None:
@@ -164,8 +157,6 @@ class SlotMachine:
 
     async def async_shutdown(self) -> None:
         await self._cancel_run()
-        if self._song_task:
-            self._song_task.cancel()
         if self._sock:
             self._sock.close()
             self._sock = None
@@ -233,25 +224,7 @@ class SlotMachine:
 
     # ---------- reactions ----------
     async def _start_song(self, reaction: dict) -> None:
-        if not await self._alexa("send_text_command", text_command=f"play {reaction.get(CONF_VALUE, '')}"):
-            return
-        duration = float(reaction.get(CONF_DURATION) or 0)
-        if duration > 0:
-            self._song_task = self.hass.async_create_background_task(
-                self._song_timer(duration), f"{self.entry.entry_id} slot machine song"
-            )
-
-    async def _song_timer(self, duration: float) -> None:
-        await asyncio.sleep(duration)
-        self._song_task = None
-        await self._alexa("send_text_command", text_command="stop")
-
-    async def _stop_song(self, send_stop: bool) -> None:
-        task, self._song_task = self._song_task, None
-        if task and not task.done():
-            task.cancel()
-        if send_stop:
-            await self._alexa("send_text_command", text_command="stop")
+        await self._alexa("send_text_command", text_command=f"play {reaction.get(CONF_VALUE, '')}")
 
     async def _react(self, reaction: dict) -> None:
         kind = reaction.get(CONF_TYPE)
