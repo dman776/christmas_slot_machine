@@ -51,6 +51,8 @@ _LOGGER = logging.getLogger(__name__)
 
 SIZE = 16
 ROW = SIZE * 3  # bytes per pixel row
+GAP = 1  # blank rows above and below each picture on the reel
+SLOT = SIZE + 2 * GAP  # rows per picture on the reel
 OVERSHOOT_ROWS = (0, 1, 2, 3)  # each spin bounces a random number of rows past the winner
 REEL_PICS = 14  # pictures that fly past before the winner
 HOLD_REFRESH = 0.5  # WLED leaves realtime mode ~2.5 s after the last DDP packet
@@ -193,9 +195,11 @@ class SlotMachine:
         seq = [prev or random.choice([k for k in self.keys if k != win])]
         for _ in range(REEL_PICS):
             seq.append(random.choice([k for k in self.keys if k not in (seq[-1], win)]))
-        seq += [win, random.choice([k for k in self.keys if k != win])]  # last one peeks in on the bounce
-        strip = b"".join(self.frame(k) for k in reversed(seq))
-        start_off, end_off = SIZE * (len(seq) - 1), SIZE
+        seq += [win, random.choice([k for k in self.keys if k != win])]  # peeks in on a 3-row bounce (past the 2-row gap)
+        blank = bytes(GAP * ROW)
+        strip = b"".join(blank + self.frame(k) + blank for k in reversed(seq))
+        # Row offsets of the first picture and the winner (second slot from the top) in the strip.
+        start_off, end_off = SLOT * (len(seq) - 1) + GAP, SLOT + GAP
         back = _ease_back_for(random.choice(OVERSHOOT_ROWS), start_off - end_off)
 
         def ease(t: float) -> float:

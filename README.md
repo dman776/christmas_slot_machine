@@ -73,7 +73,8 @@ for your own automations.
 
 ## How it works
 
-- The reel is streamed to WLED over **DDP** (UDP 4048) at 40 fps, with an easeOutBack
+- The reel is streamed to WLED over **DDP** (UDP 4048) at 40 fps. Pictures sit 2 blank rows
+  apart on the reel (1 above and 1 below each), with an easeOutBack
   slow-down that bounces a random 0-3 rows past the winner before settling.
 - The winner is chosen before the roll starts, so a song can start while the wheel is still
   spinning.
