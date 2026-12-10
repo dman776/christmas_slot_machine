@@ -19,6 +19,7 @@ spin:
               - stocking
               - ornament
               - train
+              - mistletoe
     config_entry_id:
       selector:
         config_entry:

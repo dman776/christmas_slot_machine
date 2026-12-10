@@ -106,7 +106,8 @@
         "bell": "Bell",
         "stocking": "Stocking",
         "ornament": "Ornament",
-        "train": "Train"
+        "train": "Train",
+        "mistletoe": "Mistletoe"
       }
     }
   },
@@ -143,6 +144,7 @@
           "stocking": "Stocking",
           "ornament": "Ornament",
           "train": "Train",
+          "mistletoe": "Mistletoe",
           "spinning": "Spinning"
         }
       }
