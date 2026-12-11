@@ -127,6 +127,11 @@
         "name": "Stop audio"
       }
     },
+    "number": {
+      "brightness": {
+        "name": "Brightness"
+      }
+    },
     "sensor": {
       "last_picture": {
         "name": "Last picture",

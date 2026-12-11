@@ -15,8 +15,9 @@ from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.typing import ConfigType
 
 from .const import (
-    CONF_BUTTON_ENTITY,
     CONF_AUDIO,
+    CONF_BRIGHTNESS,
+    CONF_BUTTON_ENTITY,
     CONF_DISABLE_AUDIO_OLD,
     CONF_DOUBLE_PRESS_PICTURE,
     DEFAULTS,
@@ -30,7 +31,7 @@ from .pictures import PICTURES
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS = [Platform.BUTTON, Platform.SENSOR, Platform.SWITCH]
+PLATFORMS = [Platform.BUTTON, Platform.NUMBER, Platform.SENSOR, Platform.SWITCH]
 
 type SlotMachineConfigEntry = ConfigEntry[SlotMachine]
 
@@ -111,14 +112,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: SlotMachineConfigEntry) 
     return True
 
 
-def _without_audio(options: dict) -> dict:
-    return {k: v for k, v in options.items() if k != CONF_AUDIO}
+# Options read live on every use, so changing them (e.g. from the switch or slider) needs no reload.
+LIVE_OPTIONS = (CONF_AUDIO, CONF_BRIGHTNESS)
+
+
+def _without_live(options: dict) -> dict:
+    return {k: v for k, v in options.items() if k not in LIVE_OPTIONS}
 
 
 async def _reload(hass: HomeAssistant, entry: SlotMachineConfigEntry) -> None:
     machine = entry.runtime_data
-    if _without_audio(machine.options_snapshot) == _without_audio(dict(entry.options)):
-        # Only "Audio" changed (e.g. the switch): it's read live, so no reload,
+    if _without_live(machine.options_snapshot) == _without_live(dict(entry.options)):
+        # Only "Audio" or "Brightness" changed (e.g. the switch or slider): no reload,
         # which would cut off a spin that's in progress.
         machine.options_snapshot = dict(entry.options)
         machine._update()

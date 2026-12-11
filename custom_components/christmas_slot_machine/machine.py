@@ -173,7 +173,7 @@ class SlotMachine:
             reaction = self.reaction(win)
             if reaction.get(CONF_TYPE) not in (R_NONE, R_SONG, None):
                 self.hass.async_create_task(self._react(reaction))
-            await self._hold(self.frame(win), float(self.opt(CONF_HOLD_SECONDS)))
+            await self._hold(win, float(self.opt(CONF_HOLD_SECONDS)))
             await self._post({"live": False, "ps": int(self.opt(CONF_IDLE_PRESET)), "tt": 0})
         except asyncio.CancelledError:
             raise
@@ -207,10 +207,10 @@ class SlotMachine:
             await asyncio.sleep(1 / FPS)
         self._send(self.frame(win))
 
-    async def _hold(self, data: bytes, secs: float) -> None:
+    async def _hold(self, key: str, secs: float) -> None:
         end = time.monotonic() + secs
         while time.monotonic() < end:
-            self._send(data)
+            self._send(self.frame(key))  # re-rendered so a brightness change shows straight away
             await asyncio.sleep(HOLD_REFRESH)
 
     async def _cancel_run(self) -> None:

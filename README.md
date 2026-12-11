@@ -58,6 +58,7 @@ is playing, so a new spin always cuts off the previous song.
 | `button.christmas_slot_machine_panel_off` | Stop and turn the panel off |
 | `button.christmas_slot_machine_stop_audio` | Stop whatever the Alexa device is playing (works even with Audio off) |
 | `button.christmas_slot_machine_install_idle_screen` | Save the PUSH ME preset (config entity) |
+| `number.christmas_slot_machine_brightness` | Picture brightness, 1-100% (same as the Picture brightness setting); applies straight away, even mid-spin |
 | `sensor.christmas_slot_machine_last_picture` | Last picture landed on, or `spinning` |
 | `switch.christmas_slot_machine_audio` | Off = silent mode (same as the Audio setting); changing it never interrupts a spin |
 
