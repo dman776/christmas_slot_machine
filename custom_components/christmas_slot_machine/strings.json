@@ -108,7 +108,8 @@
         "ornament": "Ornament",
         "train": "Train",
         "lips": "Red Lips",
-        "creeper": "Creeper"
+        "creeper": "Creeper",
+        "campfire": "Campfire"
       }
     }
   },
@@ -152,6 +153,7 @@
           "train": "Train",
           "lips": "Red Lips",
           "creeper": "Creeper",
+          "campfire": "Campfire",
           "spinning": "Spinning"
         }
       }

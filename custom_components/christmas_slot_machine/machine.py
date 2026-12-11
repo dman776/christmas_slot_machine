@@ -44,7 +44,7 @@ from .const import (
     REACTION_PREFIX,
     SIGNAL_UPDATE,
 )
-from .pictures import IDLE_ART, IDLE_PALETTE, PICTURES, render
+from .pictures import FLICKER, FLICKER_FPS, IDLE_ART, IDLE_PALETTE, PICTURES, flicker, render
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -209,7 +209,12 @@ class SlotMachine:
 
     async def _hold(self, key: str, secs: float) -> None:
         end = time.monotonic() + secs
+        animated = key in FLICKER
         while time.monotonic() < end:
+            if animated:
+                self._send(render(flicker(PICTURES[key][1], random), self.opt(CONF_BRIGHTNESS) / 100))
+                await asyncio.sleep(1 / FLICKER_FPS)
+                continue
             self._send(self.frame(key))  # re-rendered so a brightness change shows straight away
             await asyncio.sleep(HOLD_REFRESH)
 

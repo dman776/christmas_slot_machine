@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import random
+
 # One letter per pixel; '.' is off. '#' is the candy-cane body, striped red/white.
 PALETTE: dict[str, tuple[int, int, int]] = {
     '.': (0, 0, 0),
@@ -365,6 +367,27 @@ PICTURES: dict[str, tuple[str, list[str]]] = {
             "EEEE..GEEG..GGGE",
         ],
     ),
+    'campfire': (
+        'Campfire',
+        [
+            "........R.......",
+            ".......RR.......",
+            "......RRR...R...",
+            "..R...RORR..R...",
+            "..RR.RROORR.RR..",
+            "..RRRROOOORRRR..",
+            "...RROOYYOORRR..",
+            "...RROYYYYOORR..",
+            "....ROYYYYYOR...",
+            "....ROYYYYYOR...",
+            ".....OOYYYOO....",
+            "TT....OOOO....DD",
+            ".TTT........DDD.",
+            "...TTTT..DDDD...",
+            ".....DDTTTT.....",
+            "...DDDD..TTTT...",
+        ],
+    ),
 }
 
 # Idle screen shown between spins (WLED preset): PUSH / ME.
@@ -387,6 +410,31 @@ IDLE_ART: list[str] = [
     "................",
 ]
 IDLE_PALETTE = {'.': (0, 0, 0), '#': (255, 255, 255), 'R': (220, 0, 0)}
+
+
+# Pictures whose flames flicker while they are held on screen.
+FLICKER: set[str] = {"campfire"}
+FLICKER_FPS = 10
+_FLAME = "RYO"
+_HOTTER = {"R": "O", "O": "Y", "Y": "Y"}
+_COOLER = {"R": "R", "O": "R", "Y": "O"}
+
+
+def flicker(art: list[str], rnd: random.Random) -> list[str]:
+    """One flicker frame: each flame column reaches a row higher or lower, and colours shift a shade."""
+    out = [list(row) for row in art]
+    for x in range(len(art[0])):
+        shift = rnd.choice((-1, 0, 0, 1))  # -1 = taller, 1 = shorter
+        if shift:
+            for y in range(len(art)):
+                src = y + shift
+                if 0 <= src < len(art) and art[y][x] in _FLAME + "." and art[src][x] in _FLAME + ".":
+                    out[y][x] = art[src][x]
+    for row in out:
+        for x, ch in enumerate(row):
+            if ch in _FLAME and rnd.random() < 0.2:
+                row[x] = (_HOTTER if rnd.random() < 0.5 else _COOLER)[ch]
+    return ["".join(row) for row in out]
 
 
 def render(art: list[str], brightness: float, palette: dict | None = None) -> bytes:

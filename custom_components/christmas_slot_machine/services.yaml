@@ -21,6 +21,7 @@ spin:
               - train
               - lips
               - creeper
+              - campfire
     config_entry_id:
       selector:
         config_entry:

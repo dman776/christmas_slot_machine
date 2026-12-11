@@ -61,6 +61,7 @@ DEFAULT_REACTIONS: dict[str, dict] = {
     "train": {CONF_TYPE: R_SONG, CONF_VALUE: "Christmas Train by Carey Bell"},
     "lips": {CONF_TYPE: R_SONG, CONF_VALUE: "I Saw Mommy Kissing Santa Claus by Perry Como"},
     "creeper": {CONF_TYPE: R_SONG, CONF_VALUE: "Minecraft Christmas by BIGnoob"},
+    "campfire": {CONF_TYPE: R_SONG, CONF_VALUE: "The Christmas Song by Nat King Cole"},
 }
 
 # Sound effects the Alexa Devices integration can play (alexa_devices.send_sound).
