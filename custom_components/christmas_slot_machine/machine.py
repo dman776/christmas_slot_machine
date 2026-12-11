@@ -82,6 +82,7 @@ class SlotMachine:
         self.entry = entry
         self.keys = list(PICTURES)
         self.last: str | None = None  # last picture landed on
+        self.target: str | None = None  # Spin target: the next spin without a picture lands here
         self.spinning = False
         self.options_snapshot: dict = {}
         self._run_task: asyncio.Task | None = None
@@ -108,6 +109,8 @@ class SlotMachine:
         """Start a spin. Returns the picture it will land on."""
         if land is not None and land not in PICTURES:
             raise ValueError(f"Unknown picture {land!r}; choose from {', '.join(PICTURES)}")
+        if land is None and self.target:
+            land, self.target = self.target, None  # the Spin target is used once, then it's back to Random
         await self._cancel_run()
         if self.opt(CONF_STOP_ON_SPIN):
             await self._alexa("send_text_command", text_command="stop")

@@ -19,6 +19,11 @@
         "default": "mdi:brightness-6"
       }
     },
+    "select": {
+      "spin_target": {
+        "default": "mdi:target"
+      }
+    },
     "sensor": {
       "last_picture": {
         "default": "mdi:pine-tree"

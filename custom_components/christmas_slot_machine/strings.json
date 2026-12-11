@@ -133,6 +133,31 @@
         "name": "Brightness"
       }
     },
+    "select": {
+      "spin_target": {
+        "name": "Spin target",
+        "state": {
+          "random": "Random",
+          "santa": "Santa",
+          "tree": "Tree",
+          "candy_cane": "Candy Cane",
+          "snowman": "Snowman",
+          "reindeer": "Reindeer",
+          "present": "Present",
+          "snowflake": "Snowflake",
+          "gingerbread_man": "Gingerbread Man",
+          "star": "Star",
+          "wreath": "Wreath",
+          "bell": "Bell",
+          "stocking": "Stocking",
+          "ornament": "Ornament",
+          "train": "Train",
+          "lips": "Red Lips",
+          "creeper": "Creeper",
+          "campfire": "Campfire"
+        }
+      }
+    },
     "sensor": {
       "last_picture": {
         "name": "Last picture",
