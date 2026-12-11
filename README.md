@@ -1,7 +1,7 @@
 # Christmas Slot Machine
 
 A Home Assistant integration that turns a 16x16 WLED matrix into a Christmas slot machine.
-Press a button and a reel of 15 pixel-art Christmas pictures rolls down the panel, slows
+Press a button and a reel of 16 pixel-art Christmas pictures rolls down the panel, slows
 down, lands on one, holds it, then goes back to a "PUSH ME" screen. Each picture can trigger
 its own reaction: a song on an Echo, an Alexa sound effect or line, toggling a light, or
 running a script.
@@ -89,7 +89,7 @@ for your own automations.
 | Path | |
 |---|---|
 | `custom_components/christmas_slot_machine/` | The integration |
-| `custom_components/christmas_slot_machine/pictures.py` | The 15 pictures and the idle screen, as 16x16 letter grids plus a palette |
+| `custom_components/christmas_slot_machine/pictures.py` | The 16 pictures and the idle screen, as 16x16 letter grids plus a palette |
 | `wled/preset_1_push_me.json` | Reference copy of the idle preset |
 
 ## Adding a picture

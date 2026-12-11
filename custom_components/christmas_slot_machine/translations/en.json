@@ -107,7 +107,8 @@
         "stocking": "Stocking",
         "ornament": "Ornament",
         "train": "Train",
-        "lips": "Red Lips"
+        "lips": "Red Lips",
+        "creeper": "Creeper"
       }
     }
   },
@@ -145,6 +146,7 @@
           "ornament": "Ornament",
           "train": "Train",
           "lips": "Red Lips",
+          "creeper": "Creeper",
           "spinning": "Spinning"
         }
       }

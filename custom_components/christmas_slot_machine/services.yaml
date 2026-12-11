@@ -20,6 +20,7 @@ spin:
               - ornament
               - train
               - lips
+              - creeper
     config_entry_id:
       selector:
         config_entry:

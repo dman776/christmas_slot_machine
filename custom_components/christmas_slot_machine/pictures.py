@@ -23,6 +23,8 @@ PALETTE: dict[str, tuple[int, int, int]] = {
     'C': (100, 190, 255),
     'b': (0, 20, 140),
     'Q': (120, 170, 255),
+    'E': (90, 190, 40),  # creeper light green
+    'V': (20, 90, 10),  # creeper dark green
 }
 
 # Picture key -> (display name, 16 rows of 16 letters). Order = order on the reel.
@@ -340,6 +342,27 @@ PICTURES: dict[str, tuple[str, list[str]]] = {
             ".....RRRRRR.....",
             "................",
             "................",
+        ],
+    ),
+    'creeper': (
+        'Creeper',
+        [
+            "EGEGGVGEVGVGGGEE",
+            "GGGVEGVGGVGVVEGG",
+            "GVGEEGVGVEVGGVVG",
+            "EGVGVGVGEVEEEVEE",
+            "EG....GGGV....EV",
+            "EE....EEVG....GV",
+            "EG....EGEE....GG",
+            "VV....EEEV....EV",
+            "EGGEEG....GEVEEE",
+            "EGEEGV....GEGGEG",
+            "GEEE........GGEE",
+            "VEGE........VEEE",
+            "EGGG........GGGG",
+            "GEVG........EEGG",
+            "EVEV..VEGV..VGEV",
+            "EEEE..GEEG..GGGE",
         ],
     ),
 }
